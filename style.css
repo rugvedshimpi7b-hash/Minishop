@@ -1,0 +1,309 @@
+body
+{
+    background-color: LightGray;
+    font-family: Arial;
+}
+
+header
+{
+    background-color: Black;
+    color: White;
+    text-align: center;
+    padding: 20px;
+}
+
+.product
+{
+    background-color: White;
+    padding: 20px;
+    margin: 15px;
+    border: 1px solid Gray;
+    border-radius: 10px;
+}
+
+.product-Container
+{
+    /*
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;
+    */
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: center;
+}
+
+.product
+{
+    /*
+    width: 250px;
+    */
+
+    text-align: center;
+    border-color: Black;
+    transition: all 0.5s ease;
+    min-width: 0;
+}
+
+.product img
+{
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    max-width: 100%;
+}
+
+.product button
+{
+    background-color: Black;
+    color: White;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.product button:hover:not(:disabled)
+{
+    background-color: Green;
+    color: Yellow;
+    transform: scale(1.05);
+}
+
+.product:hover
+{
+    transform: scale(1.03);
+    box-shadow: 0px 4px 15px Gray;
+}
+
+
+/* Hide Elements */
+
+[hidden]
+{
+    display: none !important;
+}
+
+
+/* Quantity Controls */
+
+.quantity-controls
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-controls button
+{
+    width: 40px;
+    height: 40px;
+    padding: 0px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.quantity
+{
+    font-size: 18px;
+    font-weight: bold;
+}
+
+button:disabled
+{
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Product Total */
+
+.product-total
+{
+    color: Green;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.limit-message
+{
+    color: Red;
+    font-size: 12px;
+}
+
+
+/* Search Products */
+
+#productSearch
+{
+    padding: 10px;
+    border: 1px solid Gray;
+    border-radius: 5px;
+    font-size: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#searchForm button
+{
+    background-color: White;
+    color: Black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#noProducts
+{
+    text-align: center;
+}
+
+
+/* Shopping Cart */
+
+#cart
+{
+    background-color: White;
+    padding: 20px;
+    margin: 15px;
+    border: 1px solid Black;
+    border-radius: 10px;
+}
+
+#cart h2
+{
+    text-align: center;
+}
+
+#emptyCart
+{
+    text-align: center;
+    color: Gray;
+}
+
+#cartItems
+{
+    list-style-type: none;
+    padding: 0px;
+}
+
+#cartItems li
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid LightGray;
+}
+
+#grandTotal
+{
+    text-align: right;
+    font-size: 22px;
+    color: Green;
+}
+
+
+/* Shopping Cart Buttons */
+
+#cart button
+{
+    background-color: Black;
+    color: White;
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#checkoutButton:hover
+{
+    background-color: Green;
+}
+
+#clearCart:hover
+{
+    background-color: Red;
+}
+
+#cartItems button:hover
+{
+    background-color: Red;
+}
+
+#cartMessage
+{
+    color: Green;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+/* Footer */
+
+footer
+{
+    background-color: Black;
+    color: White;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+
+/* Tablet Screen */
+
+@media (max-width: 1000px)
+{
+    .product-Container
+    {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* Mobile Screen */
+
+@media (max-width: 600px)
+{
+    .product-Container
+    {
+        grid-template-columns: 1fr;
+    }
+
+    #searchForm label
+    {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    #searchForm button
+    {
+        margin-top: 10px;
+    }
+
+    #cartItems li
+    {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #grandTotal
+    {
+        text-align: center;
+    }
+}
